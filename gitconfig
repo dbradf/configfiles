@@ -4,6 +4,9 @@
 [includeIf "gitdir:~/graphite/"]
   path = ~/.gitconfig.graphite
 
+[includeIf "gitdir:~/hum/"]
+  path = ~/.gitconfig.humcapital
+
 [alias]
   co   = checkout
   cob  = checkout -b

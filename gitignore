@@ -9,3 +9,5 @@ htmlcov/
 .emm-local.yml
 .DS_Store
 
+
+**/.claude/settings.local.json
