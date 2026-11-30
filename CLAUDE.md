@@ -3,7 +3,7 @@
 ## About David
 
 - Name: David Bradford
-- Role: Software Engineer at Graphite
+- Role: Software Engineer at Hum Capital
 
 ## Directory Structure
 
@@ -50,12 +50,6 @@ As I do work, append important information to that file that you need to remembe
 - names should be specific and helpful.
 - context parameters should always be the last parameter.
 
-### Running tests for typescript files in monologue
-
-- Project tests can be run with `t a @<project-shortcut>`
-- Individual test files can be run with `gt-test @<project-shortcut> <relative-path-to-test-file>`
-- The project-shortcut can be found in `~/.aliases.toml` and are based on the `package.json` file for a sub-project.
-
 ### Unit Testing
 
 - Try to use parameterized tests for unit tests.
@@ -69,24 +63,3 @@ As I do work, append important information to that file that you need to remembe
 - Use "chia" style assertions for typescript/javascript code.
 - ALWAYS use "should" when describing a test case.
 
-### Frontend
-
-- All frontend components should use mobx `observer`. They should be defined as follows:
-
-```typescript
-const ComponentName = observer(function ComponentName({prop1, prop2}: {prop1: PropType; prop2: PropType}) {
-  //... logic here
-  return (
-    <>
-    hello world
-    </>
-  );
-});
-```
-
-### Database
-
-- Use uuids for id columns and don't use deprecated options when creating the ids.
-- All date columns should be "timestamptz".
-- varchar should not include a length.
-- do not use postres enums, instead use `enumTransformer` to enforce the values in typeorm.
