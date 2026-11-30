@@ -23,11 +23,6 @@ fi
 export GOROOT=$HOME/tools/go
 export GOPATH=$HOME/gobase
 
-which starship > /dev/null
-if [ $? -eq 0 ]; then
-    eval "$(starship init zsh)"
-fi
-
 if [ -e "$HOME/.pyenv" ]; then
     export PYENV_VIRTUALENV_DISABLE_PROMPT=1
     export PYENV_ROOT="$HOME/.pyenv"
@@ -45,7 +40,7 @@ fi
 
 which eza > /dev/null
 if [ $? -eq 0 ]; then
-    alias l="eza -lahF"
+    alias l="eza -lah --classify=auto"
 fi
 
 which xdg-open > /dev/null
@@ -107,7 +102,12 @@ enableKeyRepeat() {
 if [ "$system_name" = "Darwin" ]; then
   ZSH_VI_MODE_FILE="$(brew --prefix)/opt/zsh-vi-mode/share/zsh-vi-mode/zsh-vi-mode.plugin.zsh"
     if [ -e "$ZSH_VI_MODE_FILE" ]; then
-        source "$ZSH_VI_MODE_FILE"
+      function zvm_after_init() {
+        command -v starship > /dev/null && eval "$(starship init zsh)"
+      }
+      source "$ZSH_VI_MODE_FILE"
+    else
+        command -v starship > /dev/null && eval "$(starship init zsh)"
     fi
 
     ZSH_AUTOSUGGEST_FILE="$(brew --prefix)/share/zsh-autosuggestions/zsh-autosuggestions.zsh"
@@ -149,3 +149,43 @@ if [ -e "$HOME/.vcpkg" ]; then
 fi
 
 export PATH="$HOME/.local/epithet/bin:$HOME/.cargo/bin:$HOME/tools/go/bin:$HOME/.local/bin:$HOME/bin:$PATH"
+
+export NVM_DIR="$HOME/.nvm"
+[ -s "/opt/homebrew/opt/nvm/nvm.sh" ] && . "/opt/homebrew/opt/nvm/nvm.sh"
+[ -s "/opt/homebrew/opt/nvm/etc/bash_completion.d/nvm" ] && . "/opt/homebrew/opt/nvm/etc/bash_completion.d/nvm"   
+
+# add hum to the PATH
+export PATH=$PATH:/Users/dbradf/.hum/bin/
+
+# pnpm
+export PNPM_HOME="/Users/dbradf/Library/pnpm"
+case ":$PATH:" in
+  *":$PNPM_HOME/bin:"*) ;;
+  *) export PATH="$PNPM_HOME/bin:$PATH" ;;
+esac
+# pnpm end
+
+# Docker
+if [ -e "$HOME/.docker/bin" ]; then
+  export PATH="$PATH:$HOME/.docker/bin"
+fi
+# The following lines have been added by Docker Desktop to enable Docker CLI completions.
+fpath=(/Users/dbradf/.docker/completions $fpath)
+autoload -Uz compinit
+(( ${+_comps[docker]} )) || compinit
+# End of Docker CLI completions
+
+# Added by Captec start script
+export CAPITAL_ROOT=/Users/dbradf/hum/capital
+export PYTHONPATH="$PYTHONPATH:$CAPITAL_ROOT/db"
+export PYTHONPATH="$PYTHONPATH:$CAPITAL_ROOT/backend"
+export PYTHONPATH="$PYTHONPATH:$CAPITAL_ROOT/lib/quants"
+export PYTHONPATH="$PYTHONPATH:$CAPITAL_ROOT/lib/capital_machine"
+export PYTHONPATH="$PYTHONPATH:$CAPITAL_ROOT/lib/data_dictionary"
+export PYTHONPATH="$PYTHONPATH:$CAPITAL_ROOT/airflow"
+# End of Captec section
+
+# Added by LM Studio CLI (lms)
+export PATH="$PATH:/Users/dbradf/.lmstudio/bin"
+# End of LM Studio CLI section
+

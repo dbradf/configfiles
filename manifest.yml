@@ -35,6 +35,10 @@ files:
     destination: .gitconfig.graphite
     location: Home
 
+  - source: gitconfig.humcapital
+    destination: .gitconfig.humcapital
+    location: Home
+
   - source: gitconfig.personal
     destination: .gitconfig.personal
     location: Home
@@ -57,6 +61,10 @@ files:
 
   - source: zshrc
     destination: .zshrc
+    location: Home
+
+  - source: zshenv
+    destination: .zshenv
     location: Home
 
   - source: aliases
@@ -126,3 +134,8 @@ files:
   - source: mise
     destination: .config/mise
     location: Home
+
+  - source: bin/in-dir.sh
+    destination: bin/in-dir
+    location: Home
+
